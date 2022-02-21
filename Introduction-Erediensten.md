@@ -1,5 +1,3 @@
-Introduction Erediensten
-
 This page attempts to document the following items:
 - What has been exported from the "Organisatieportaal", could propagate to Public databases?
 - What post-processing was done/needed so that "Erediensten" could be introduced into Loket?
