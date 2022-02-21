@@ -5,20 +5,6 @@ This page attempts to document the following items:
 
 ## Organisatieportaal export: What does it contain?
 
-### Class diagram
-
-```mermaid 
-classDiagram
-    Eredienst --> Site
-    Eredienst --> Identifier
-    Eredienst --> BestuurseenheidClassificatieCode
-    Site --> Address
-    Identifier --> GestructureerdeIdentificator
-    Bestuursorgaan --> Eredienst
-    Bestuursorgaan --> Bestuursorgaan
-    Bestuursorgaan --> BestuursorgaanClassificatieCode
-```
-
 ### Type `erediensten:BestuurVanDeEredienst`
 
 #### Properties
