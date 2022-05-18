@@ -250,7 +250,7 @@ form:1a18f935-a4af-4805-8df4-dd096f2d58e4 a form:Form ;
 
 
 ## form.json
-The form.json is used to specify which triples should be available when opening an already existing form. If you leave this file empty, you will notice that whenever you fill in you form, send it and reload the page, all the data will be "gone" as all fields would appear empty. This is because the subsidie-application-management-service does not know which fields you want it to return for existing forms.
+The form.json is used to specify which triples should be available when opening an already existing form. If you leave this file empty, you will notice that whenever you fill in you form, send it and reload the page, all the data will be "gone" as all fields would appear empty. This is because the subsidie-application-management-service does not know which fields you want it to return for filled in forms.
 
 Paste the following code into your form.json file
 
@@ -299,6 +299,73 @@ Paste the following code into your form.json file
 }
 
 ```
+
+## migration file
+
+Now to tie everything together we need to create a migration file. You can use the following template to do so.
+
+```
+
+PREFIX mobiliteit: <https://data.vlaanderen.be/ns/mobiliteit#>
+PREFIX lblodSubsidie: <http://lblod.data.gift/vocabularies/subsidie/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX subsidie: <http://data.vlaanderen.be/ns/subsidie#>
+PREFIX gleif: <https://www.gleif.org/ontology/Base/>
+PREFIX mu: <http://mu.semte.ch/vocabularies/core/>
+PREFIX cpsv: <http://purl.org/vocab/cpsv#>
+PREFIX common: <http://www.w3.org/2007/uwa/context/common.owl#>
+PREFIX xkos: <http://rdf-vocabulary.ddialliance.org/xkos#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+
+INSERT DATA {
+  GRAPH <http://mu.semte.ch/graphs/public>{
+    <http://lblod.data.info/id/subsidy-measure-offers/${FORM-UUID}>
+      a <http://data.vlaanderen.be/ns/subsidie#SubsidiemaatregelAanbod>;
+      mu:uuid "${FORM-UUID}";
+      dct:title """${FORM-TITLE}""";
+      skos:prefLabel """${VISIBLE-FORM-TITLE}""";
+      skos:related ${INFO-URL};
+      cpsv:follows <http://data.lblod.info/id/subsidy-procedural-steps/${FORM-STEP-UUID}>;
+      lblodSubsidie:heeftReeks <http://lblod.data.info/id/subsidy-measure-offer-series/${FORM-SERIES-UUID}>.
+
+    <http://data.lblod.info/id/subsidy-procedural-steps/${FORM-STEP-UUID}> a subsidie:Subsidieprocedurestap;
+      mu:uuid "${FORM-STEP-UUID}";
+      dct:description """${FORM-STEP-NAME}""";
+      mobiliteit:periode <http://data.lblod.info/id/periodes/${FORM-STEP-PERIODE}>.
+
+    <http://lblod.data.info/id/subsidy-measure-offer-series/${FORM-SERIES-UUID}> a lblodSubsidie:SubsidiemaatregelAanbodReeks;
+      mu:uuid "${FORM-SERIES-UUID}";
+      dct:title "${FORM-SERIES-NAME}"@nl;
+      dct:description "${FORM-SERIES-DATE-DESCRIPTION}"@nl ;
+      common:active <http://lblod.data.info/id/subsidie-application-flows/${FORM-FLOW-UUID}> ;
+      mobiliteit:periode <http://data.lblod.info/id/periodes/${FORM-FLOW-PERIODE-UUID}> ;
+      lblodSubsidie:heeftSubsidieprocedurestap <http://data.lblod.info/id/subsidy-procedural-steps/${FORM-STEP-UUID}>.
+
+    <http://lblod.data.info/id/subsidie-application-flows/${FORM-FLOW-UUID}> a lblodSubsidie:ApplicationFlow;
+      mu:uuid "${FORM-FLOW-UUID}";
+      xkos:belongsTo <http://lblod.data.info/id/subsidy-measure-offer-series/${FORM-SERIES-UUID}>;
+      xkos:next <http://lblod.data.info/id/subsidie-application-flow-steps/${FORM-APPLICATION-STEP-UUID}>.
+
+    <http://lblod.data.info/id/subsidie-application-flow-steps/${FORM-APPLICATION-STEP-UUID}> a lblodSubsidie:ApplicationStep;
+      mu:uuid "${FORM-APPLICATION-STEP-UUID}";
+      qb:order 0;
+      dct:references <http://data.lblod.info/id/subsidy-procedural-steps/${FORM-STEP-UUID}>;
+      dct:isPartOf <http://lblod.data.info/id/subsidie-application-flows/${FORM-FLOW-UUID}>;
+      dct:source <${FORM-FILE-LOCATION}>.
+
+    <http://data.lblod.info/id/periodes/${FORM-FLOW-PERIODE-UUID}> a <http://data.europa.eu/m8g/PeriodOfTime>;
+      mu:uuid "${FORM-FLOW-PERIODE-UUID}";
+      <http://data.europa.eu/m8g/startTime> "${FORM-FLOW-START-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+      <http://data.europa.eu/m8g/endTime> "${FORM-FLOW-END-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>.
+
+    <http://data.lblod.info/id/periodes/${FORM-STEP-PERIODE}> a <http://data.europa.eu/m8g/PeriodOfTime>;
+      mu:uuid "${FORM-STEP-PERIODE}";
+      <http://data.europa.eu/m8g/startTime> "${FORM-PERIODE-START-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+      <http://data.europa.eu/m8g/endTime> "${FORM-PERIODE-END-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>.
+  }
+}
+```
+
 
 
 
