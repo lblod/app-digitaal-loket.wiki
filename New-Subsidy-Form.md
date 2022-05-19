@@ -270,7 +270,7 @@ Paste the following code into your form.json file
       "PREFIX gleif: <https://www.gleif.org/ontology/Base/>",
       "PREFIX ext: <http://mu.semte.ch/vocabularies/ext/>",
       "PREFIX adms: <http://www.w3.org/ns/adms#>",
-      "PREFIX nie: <http://www.semanticdesktop.org/ontologies/2007/01/19/nie#>",
+      "PREFIX nie: <http://www.semanticdesktop.org/ontologies/2007/01/19/nie#>"
     ],
     "properties": [
       {
@@ -293,7 +293,7 @@ Paste the following code into your form.json file
             ]
           }
         ]
-      },
+      }
     ]
   }
 }
@@ -322,16 +322,16 @@ INSERT DATA {
     <http://lblod.data.info/id/subsidy-measure-offers/${FORM-UUID}>
       a <http://data.vlaanderen.be/ns/subsidie#SubsidiemaatregelAanbod>;
       mu:uuid "${FORM-UUID}";
-      dct:title """${FORM-TITLE}""";
-      skos:prefLabel """${VISIBLE-FORM-TITLE}""";
-      skos:related ${INFO-URL};
+      dct:title """${VISIBLE-FORM-TITLE}""";
+      skos:prefLabel """${FORM-TITLE}""";
+      skos:related <${INFO-URL}>;
       cpsv:follows <http://data.lblod.info/id/subsidy-procedural-steps/${FORM-STEP-UUID}>;
       lblodSubsidie:heeftReeks <http://lblod.data.info/id/subsidy-measure-offer-series/${FORM-SERIES-UUID}>.
 
     <http://data.lblod.info/id/subsidy-procedural-steps/${FORM-STEP-UUID}> a subsidie:Subsidieprocedurestap;
       mu:uuid "${FORM-STEP-UUID}";
       dct:description """${FORM-STEP-NAME}""";
-      mobiliteit:periode <http://data.lblod.info/id/periodes/${FORM-STEP-PERIODE}>.
+      mobiliteit:periode <http://data.lblod.info/id/periodes/${FORM-STEP-PERIODE-UUID}>.
 
     <http://lblod.data.info/id/subsidy-measure-offer-series/${FORM-SERIES-UUID}> a lblodSubsidie:SubsidiemaatregelAanbodReeks;
       mu:uuid "${FORM-SERIES-UUID}";
@@ -358,13 +358,104 @@ INSERT DATA {
       <http://data.europa.eu/m8g/startTime> "${FORM-FLOW-START-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
       <http://data.europa.eu/m8g/endTime> "${FORM-FLOW-END-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>.
 
-    <http://data.lblod.info/id/periodes/${FORM-STEP-PERIODE}> a <http://data.europa.eu/m8g/PeriodOfTime>;
-      mu:uuid "${FORM-STEP-PERIODE}";
+    <http://data.lblod.info/id/periodes/${FORM-STEP-PERIODE-UUID}> a <http://data.europa.eu/m8g/PeriodOfTime>;
+      mu:uuid "${FORM-STEP-PERIODE-UUID}";
       <http://data.europa.eu/m8g/startTime> "${FORM-PERIODE-START-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
       <http://data.europa.eu/m8g/endTime> "${FORM-PERIODE-END-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>.
   }
 }
 ```
+FORM-UUID: The uuid for this form. Make sure that all FORM-UUID share the exact same UUID
+
+!All variables ending with UUID work the same as FORM-UUID
+
+VISIBLE-FORM-TITLE: The title of the form that will be displayed in the app.
+ 
+FORM-TITLE: The titel of the form. Not visible in the frontend. (often the same as VISIBLE-FORM-TITLE)
+
+INFO-URL: This is a URL pointing to a site with more information about this specific subsidy.
+
+FORM-STEP-NAME: The name of the step in your form. This will be visible to the user. (e.g. `proposal`)
+
+FORM-SERIES-NAME: A subsidie can have multiple series. (e.g. `Oproep 1`)
+
+FORM-SERIES-DATE-DESCRIPTION: By convention this is a human readable form of the start-date & end-date of the series (e.g. `01/07/2022 — 30/06/2023`)
+
+FORM-FILE-LOCATION: The path to the form.ttl for this form (e.g. `config://forms/ukraine/proposal/versions/20220509100012/form.ttl`)
+
+FORM-FLOW-START-DATE: ISO start date for this form. Users will be able to see the form from this date on. (e.g. `2022-03-14T03:00:00Z`)
+
+FORM-FLOW-END-DATE: ISO end date for this form
+
+FORM-PERIODE-START-DATE: ISO start date for this form step. If this date starts later then FORM-FLOW-START-DATE, then users will be able to see and open the form, but not submit the form step until the FORM-PERIODE-START-DATE.
+
+FORM-PERIODE-END-DATE: ISO end date of the step. Users wont be able to submit the step after this date.
+
+Filled in migration for out practice form:
+
+```
+
+PREFIX mobiliteit: <https://data.vlaanderen.be/ns/mobiliteit#>
+PREFIX lblodSubsidie: <http://lblod.data.gift/vocabularies/subsidie/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX subsidie: <http://data.vlaanderen.be/ns/subsidie#>
+PREFIX gleif: <https://www.gleif.org/ontology/Base/>
+PREFIX mu: <http://mu.semte.ch/vocabularies/core/>
+PREFIX cpsv: <http://purl.org/vocab/cpsv#>
+PREFIX common: <http://www.w3.org/2007/uwa/context/common.owl#>
+PREFIX xkos: <http://rdf-vocabulary.ddialliance.org/xkos#>
+PREFIX qb: <http://purl.org/linked-data/cube#>
+
+INSERT DATA {
+  GRAPH <http://mu.semte.ch/graphs/public>{
+    <http://lblod.data.info/id/subsidy-measure-offers/${FORM-UUID}>
+      a <http://data.vlaanderen.be/ns/subsidie#SubsidiemaatregelAanbod>;
+      mu:uuid "${FORM-UUID}";
+      dct:title """${FORM-TITLE}""";
+      skos:prefLabel """${VISIBLE-FORM-TITLE}""";
+      skos:related ${INFO-URL};
+      cpsv:follows <http://data.lblod.info/id/subsidy-procedural-steps/${FORM-STEP-UUID}>;
+      lblodSubsidie:heeftReeks <http://lblod.data.info/id/subsidy-measure-offer-series/${FORM-SERIES-UUID}>.
+
+    <http://data.lblod.info/id/subsidy-procedural-steps/${FORM-STEP-UUID}> a subsidie:Subsidieprocedurestap;
+      mu:uuid "${FORM-STEP-UUID}";
+      dct:description """${FORM-STEP-NAME}""";
+      mobiliteit:periode <http://data.lblod.info/id/periodes/${FORM-STEP-PERIODE-UUID}>.
+
+    <http://lblod.data.info/id/subsidy-measure-offer-series/${FORM-SERIES-UUID}> a lblodSubsidie:SubsidiemaatregelAanbodReeks;
+      mu:uuid "${FORM-SERIES-UUID}";
+      dct:title "${FORM-SERIES-NAME}"@nl;
+      dct:description "${FORM-SERIES-DATE-DESCRIPTION}"@nl ;
+      common:active <http://lblod.data.info/id/subsidie-application-flows/${FORM-FLOW-UUID}> ;
+      mobiliteit:periode <http://data.lblod.info/id/periodes/${FORM-FLOW-PERIODE-UUID}> ;
+      lblodSubsidie:heeftSubsidieprocedurestap <http://data.lblod.info/id/subsidy-procedural-steps/${FORM-STEP-UUID}>.
+
+    <http://lblod.data.info/id/subsidie-application-flows/${FORM-FLOW-UUID}> a lblodSubsidie:ApplicationFlow;
+      mu:uuid "${FORM-FLOW-UUID}";
+      xkos:belongsTo <http://lblod.data.info/id/subsidy-measure-offer-series/${FORM-SERIES-UUID}>;
+      xkos:next <http://lblod.data.info/id/subsidie-application-flow-steps/${FORM-APPLICATION-STEP-UUID}>.
+
+    <http://lblod.data.info/id/subsidie-application-flow-steps/${FORM-APPLICATION-STEP-UUID}> a lblodSubsidie:ApplicationStep;
+      mu:uuid "${FORM-APPLICATION-STEP-UUID}";
+      qb:order 0;
+      dct:references <http://data.lblod.info/id/subsidy-procedural-steps/${FORM-STEP-UUID}>;
+      dct:isPartOf <http://lblod.data.info/id/subsidie-application-flows/${FORM-FLOW-UUID}>;
+      dct:source <${FORM-FILE-LOCATION}>.
+
+    <http://data.lblod.info/id/periodes/${FORM-FLOW-PERIODE-UUID}> a <http://data.europa.eu/m8g/PeriodOfTime>;
+      mu:uuid "${FORM-FLOW-PERIODE-UUID}";
+      <http://data.europa.eu/m8g/startTime> "${FORM-FLOW-START-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+      <http://data.europa.eu/m8g/endTime> "${FORM-FLOW-END-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>.
+
+    <http://data.lblod.info/id/periodes/${FORM-STEP-PERIODE-UUID}> a <http://data.europa.eu/m8g/PeriodOfTime>;
+      mu:uuid "${FORM-STEP-PERIODE-UUID}";
+      <http://data.europa.eu/m8g/startTime> "${FORM-PERIODE-START-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>;
+      <http://data.europa.eu/m8g/endTime> "${FORM-PERIODE-END-DATE}"^^<http://www.w3.org/2001/XMLSchema#dateTime>.
+  }
+}
+```
+
+
 
 
 
