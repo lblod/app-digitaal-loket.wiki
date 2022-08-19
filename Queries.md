@@ -4,6 +4,7 @@ This page helps to document often used queries.
 ## Export queries
 ### bestuurseenheid & bestuursorganen by classification UUID
 
+```sparql
 PREFIX mandaat: <http://data.vlaanderen.be/ns/mandaat#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX mu: <http://mu.semte.ch/vocabularies/core/>
