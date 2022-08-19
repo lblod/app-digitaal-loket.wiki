@@ -4,7 +4,6 @@ This page helps to document often used queries.
 ## Export queries
 ### bestuurseenheid & bestuursorganen by classification UUID
 
-```sparql
 PREFIX mandaat: <http://data.vlaanderen.be/ns/mandaat#>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX mu: <http://mu.semte.ch/vocabularies/core/>
@@ -21,8 +20,6 @@ CONSTRUCT {
                     besluit:classificatie ?classificatie;
                     skos:prefLabel ?prefLabel;
                     skos:altLabel ?altLabel;
-                    ext:wilMailOntvangen ?wilMailOntvangen;
-                    ext:isTrailUser ?isTrailUser;
                     besluit:werkingsgebied ?werkingsgebied;
                     ext:inProvincie ?provincie.
   
@@ -47,7 +44,6 @@ CONSTRUCT {
       skos:prefLabel ?bestuursorgaanLabel;
       mandaat:bindingEinde ?mandaatEinde;
       mandaat:bindingStart ?mandaatStart;
-      mandaat:isTijdspecialisatieVan ?bestuursorgaanInTijd;
       besluit:classificatie ?bestuursorgaanClassificatie.
 
   
@@ -62,6 +58,7 @@ CONSTRUCT {
                    skos:prefLabel ?classificatieLabel.
 
     ?bestuurseenheid a besluit:Bestuurseenheid;
+       mu:uuid ?bestuurseenheidUUID;
        besluit:classificatie ?classificatie;
        mu:uuid ?uuid;
        skos:prefLabel ?prefLabel.
