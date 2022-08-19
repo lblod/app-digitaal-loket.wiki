@@ -1,7 +1,7 @@
 # Queries
 This page helps to document often used queries. 
 
-## Export queryies
+## Export queries
 ### bestuurseenheid & bestuursorganen by classification UUID
 
 ```sparql
@@ -70,9 +70,10 @@ CONSTRUCT {
       ?bestuurseenheid skos:altLabel ?altLabel.
     }
   
-  	OPTIONAL {
+    OPTIONAL {
        ?bestuurseenheid besluit:werkingsgebied ?werkingsgebied.
        ?werkingsgebied mu:uuid ?werkingsgebiedUUID.
+
        OPTIONAL {
          ?werkingsgebied rdfs:label ?werkingsgebiedLabel.
        }
