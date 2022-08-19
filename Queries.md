@@ -112,3 +112,60 @@ CONSTRUCT {
   
 }
 ```
+
+
+## Bestuursorgaan in tijd by classification UUID
+
+```sparql
+PREFIX mandaat: <http://data.vlaanderen.be/ns/mandaat#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX mu: <http://mu.semte.ch/vocabularies/core/>
+PREFIX besluit: <http://data.vlaanderen.be/ns/besluit#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX ext: <http://mu.semte.ch/vocabularies/ext/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+
+CONSTRUCT {  
+   ?bestuursorgaan mandaat:isTijdspecialisatieVan ?bot.
+  
+   ?bot a besluit:Bestuursorgaan;
+      mu:uuid ?botUUID;
+      skos:prefLabel ?botLabel;
+      mandaat:bindingEinde ?mandaatEinde;
+      mandaat:bindingStart ?mandaatStart;
+      besluit:classificatie ?botClassificatie.
+
+  
+  } WHERE {
+    VALUES ?classificatieUUID {
+      "5ab0e9b8a3b2ca7c5e000000" #provincie
+      "5ab0e9b8a3b2ca7c5e000001" #gemeente
+      "66ec74fd-8cfc-4e16-99c6-350b35012e86" #bestuur-eredienst
+    }
+      
+    ?classificatie mu:uuid ?classificatieUUID.
+
+    ?bestuurseenheid besluit:classificatie ?classificatie.
+    ?bestuursorgaan mandaat:isTijdspecialisatieVan ?bot.
+
+
+    OPTIONAL {
+      ?bot a besluit:Bestuursorgaan;
+         besluit:bestuurt ?bestuurseenheid;
+         mu:uuid ?botUUID;
+         skos:prefLabel ?botLabel;
+         besluit:classificatie ?botClassificatie.
+
+      OPTIONAL {
+        ?bot mandaat:bindingEinde ?mandaatEinde.
+      }
+    
+      OPTIONAL {
+        ?bot mandaat:bindingStart ?mandaatStart.
+      }
+    }
+  
+} LIMIT 50000
+```
