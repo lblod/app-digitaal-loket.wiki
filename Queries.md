@@ -16,15 +16,15 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 
 CONSTRUCT {
-	?bestuurseenheid a besluit:Bestuurseenheid;
-                      mu:uuid ?bestuurseenheidUUID;
-                      besluit:classificatie ?classificatie;
-                      skos:prefLabel ?prefLabel;
-                      skos:altLabel ?altLabel;
-                      ext:wilMailOntvangen ?wilMailOntvangen;
-                      ext:isTrailUser ?isTrailUser;
-                      besluit:werkingsgebied ?werkingsgebied;
-                      ext:inProvincie ?provincie.
+   ?bestuurseenheid a besluit:Bestuurseenheid;
+                    mu:uuid ?bestuurseenheidUUID;
+                    besluit:classificatie ?classificatie;
+                    skos:prefLabel ?prefLabel;
+                    skos:altLabel ?altLabel;
+                    ext:wilMailOntvangen ?wilMailOntvangen;
+                    ext:isTrailUser ?isTrailUser;
+                    besluit:werkingsgebied ?werkingsgebied;
+                    ext:inProvincie ?provincie.
   
    ?classificatie a ext:BestuurseenheidClassificatieCode;
                   mu:uuid ?classificatieUUID;
