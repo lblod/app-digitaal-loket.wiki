@@ -167,3 +167,65 @@ CONSTRUCT {
   
 } LIMIT 50000
 ```
+
+## besluitTypes by typeUUID
+```
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX besluit: <http://data.vlaanderen.be/ns/besluit#>
+PREFIX mu: <http://mu.semte.ch/vocabularies/core/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX lblodBesluit: <http://lblod.data.gift/vocabularies/besluit/>
+
+CONSTRUCT {
+  ?type a skos:Concept;
+      mu:uuid ?typeUUID;
+      skos:prefLabel ?typeLabel;
+      lblodBesluit:decidableBy ?decidableBy;
+      skos:topConcept ?topConcept;
+      skos:inScheme ?scheme.
+  
+  ?topConcept a skos:ConceptScheme;	
+    mu:uuid ?topConceptUUID;
+    skos:prefLabel ?topConceptPrefLabel;
+    skos:definition ?definitie.
+  
+  ?scheme a skos:ConceptScheme;	
+    mu:uuid ?schemeUUID;
+    skos:prefLabel ?schemePrefLabel;
+    skos:definition ?schemeDefinitie.
+
+} WHERE {
+    VALUES ?typeUUID {
+      "8e791b27-7600-4577-b24e-c7c29e0eb773" #Notulen
+      "b25faa84-3ab5-47ae-98c0-1b389c77b827" #Schorsing beslissing eredienstbesturen
+      "e44c535d-4339-4d15-bdbf-d4be6046de2c" #jaarrekening
+      "672bf096-dccd-40af-ab60-bd7de15cc461" #Jaarrekeningen van de besturen van de eredienst
+      "79414af4-4f57-4ca3-aaa4-f8f1e015e71c" #Advies bij jaarrekening eredienstbestuur
+      "54b61cbd-349f-41c4-9c8a-7e8e67d08347" #Eindrekening
+      "40831a2c-771d-4b41-9720-0399998f1873" #Budget
+      "18833df2-8c9e-4edd-87fd-b5c252337349" #Budgetten(wijzigingen) van besturen van de eredienst
+      "df261490-cc74-4f80-b783-41c35e720b46" #Besluit over budget(wijziging) eredienstbestuur
+      "2c9ada23-1229-4c7e-a53e-acddc9014e4e" #Meerjarenplannen(wijzigingen) van de besturen van de eredienst
+      "f56c645d-b8e1-4066-813d-e213f5bc529f" #Meerjarenplan(aanpassing)
+      "3fcf7dba-2e5b-4955-a489-6dd8285c013b" #Besluit over meerjarenplan(aanpassing) eredienstbestuur
+    }
+  
+   	?type a skos:Concept;
+      mu:uuid ?typeUUID;
+      skos:prefLabel ?typeLabel;
+      lblodBesluit:decidableBy ?decidableBy;
+      skos:topConceptOf ?topConcept;
+      skos:inScheme ?scheme.
+  
+    ?topConcept a skos:ConceptScheme;	
+      mu:uuid ?topConceptUUID;
+      skos:prefLabel ?topConceptPrefLabel;
+      skos:definition ?definitie.
+  
+    ?scheme a skos:ConceptScheme;	
+      mu:uuid ?schemeUUID;
+      skos:prefLabel ?schemePrefLabel;
+      skos:definition ?schemeDefinitie.
+}
+```
