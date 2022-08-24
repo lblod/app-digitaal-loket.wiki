@@ -17,17 +17,18 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 CONSTRUCT {
    ?bestuurseenheid a besluit:Bestuurseenheid;
-                    mu:uuid ?bestuurseenheidUUID;
-                    besluit:classificatie ?classificatie;
-                    skos:prefLabel ?prefLabel;
-                    skos:altLabel ?altLabel;
-                    besluit:werkingsgebied ?werkingsgebied;
-                    ext:inProvincie ?provincie.
+       mu:uuid ?bestuurseenheidUUID;
+       besluit:classificatie ?classificatie;
+       skos:prefLabel ?prefLabel;
+       skos:altLabel ?altLabel;
+       besluit:werkingsgebied ?werkingsgebied;
+       ext:inProvincie ?provincie.
   
    ?classificatie a ext:BestuurseenheidClassificatieCode, skos:Concept;
-                  mu:uuid ?classificatieUUID;
-                  skos:prefLabel ?classificatieLabel;
-    		      skos:topConceptOf ?topConcept.
+       mu:uuid ?classificatieUUID;
+       skos:prefLabel ?classificatieLabel;
+  	   skos:topConceptOf ?topConcept;
+       skos:inScheme ?inScheme.
   
    ?werkingsgebied a prov:Location;
        mu:uuid ?werkingsgebiedUUID;
@@ -58,7 +59,8 @@ CONSTRUCT {
       
     ?classificatie mu:uuid ?classificatieUUID;
        skos:prefLabel ?classificatieLabel;
-  	   skos:topConceptOf ?topConcept.
+  	   skos:topConceptOf ?topConcept;
+       skos:inScheme ?inScheme.
 
     ?bestuurseenheid a besluit:Bestuurseenheid;
        mu:uuid ?bestuurseenheidUUID;
