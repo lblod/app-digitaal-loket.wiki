@@ -27,7 +27,7 @@ CONSTRUCT {
    ?classificatie a ext:BestuurseenheidClassificatieCode, skos:Concept;
        mu:uuid ?classificatieUUID;
        skos:prefLabel ?classificatieLabel;
-  	   skos:topConceptOf ?topConcept;
+       skos:topConceptOf ?topConcept;
        skos:inScheme ?inScheme.
   
    ?werkingsgebied a prov:Location;
@@ -59,7 +59,7 @@ CONSTRUCT {
       
     ?classificatie mu:uuid ?classificatieUUID;
        skos:prefLabel ?classificatieLabel;
-  	   skos:topConceptOf ?topConcept;
+       skos:topConceptOf ?topConcept;
        skos:inScheme ?inScheme.
 
     ?bestuurseenheid a besluit:Bestuurseenheid;
