@@ -24,9 +24,10 @@ CONSTRUCT {
                     besluit:werkingsgebied ?werkingsgebied;
                     ext:inProvincie ?provincie.
   
-   ?classificatie a ext:BestuurseenheidClassificatieCode;
+   ?classificatie a ext:BestuurseenheidClassificatieCode, skos:Concept;
                   mu:uuid ?classificatieUUID;
-                  skos:prefLabel ?classificatieLabel.
+                  skos:prefLabel ?classificatieLabel;
+    		      skos:topConceptOf ?topConcept.
   
    ?werkingsgebied a prov:Location;
        mu:uuid ?werkingsgebiedUUID;
@@ -56,7 +57,8 @@ CONSTRUCT {
     }
       
     ?classificatie mu:uuid ?classificatieUUID;
-                   skos:prefLabel ?classificatieLabel.
+       skos:prefLabel ?classificatieLabel;
+  	   skos:topConceptOf ?topConcept.
 
     ?bestuurseenheid a besluit:Bestuurseenheid;
        mu:uuid ?bestuurseenheidUUID;
