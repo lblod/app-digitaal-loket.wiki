@@ -55,6 +55,7 @@ CONSTRUCT {
       "5ab0e9b8a3b2ca7c5e000000" #provincie
       "5ab0e9b8a3b2ca7c5e000001" #gemeente
       "66ec74fd-8cfc-4e16-99c6-350b35012e86" #bestuur-eredienst
+      "f9cac08a-13c1-49da-9bcb-f650b0604054" #centraal-bestuur-van-de-eredienst
     }
       
     ?classificatie mu:uuid ?classificatieUUID;
