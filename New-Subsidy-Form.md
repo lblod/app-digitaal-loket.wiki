@@ -60,7 +60,7 @@ Subsidy forms, a lot of the time, have repeating fields (e.g. contact informatio
 
 Copy the following code into your form.ttl file
 
-```
+```turtle
 @prefix form: <http://lblod.data.gift/vocabularies/forms/> .
 @prefix sh: <http://www.w3.org/ns/shacl#>.
 @prefix mu: <http://mu.semte.ch/vocabularies/core/> .
@@ -255,7 +255,7 @@ The form.json is responsible for loading the field values of an already existing
 
 Paste the following code into your form.json file
 
-```
+```json
 {
   "source": {
     "prefixes": [
@@ -305,7 +305,7 @@ Paste the following code into your form.json file
 
 Now to tie everything together we need to create a migration file. You can use the following template to do so.
 
-```
+```turtle
 
 PREFIX mobiliteit: <https://data.vlaanderen.be/ns/mobiliteit#>
 PREFIX lblodSubsidie: <http://lblod.data.gift/vocabularies/subsidie/>
@@ -397,7 +397,7 @@ _!All variables ending with UUID need to be unique from each other. But the same
 
 For our practice subsidie, this is how the migration looks like
 
-```
+```turtle
 PREFIX mobiliteit: <https://data.vlaanderen.be/ns/mobiliteit#>
 PREFIX lblodSubsidie: <http://lblod.data.gift/vocabularies/subsidie/>
 PREFIX dct: <http://purl.org/dc/terms/>
@@ -462,7 +462,7 @@ INSERT DATA {
 
 Finally to make the form visible to groups/bestuurseenheden we need to add the correct access criteria. Lets make the form visible for OCMW's en Gemeenten by adding the following criteria triples
 
-```
+```sparql
 INSERT DATA {
 
   GRAPH <http://mu.semte.ch/graphs/public> {
@@ -505,7 +505,7 @@ config/
 
 Next, we write a new migration so the step becomes visible in the frontend.
 
-```
+```turtle
     <http://lblod.data.info/id/subsidie-application-flow-steps/89570d7e-1d96-451f-996f-0b87d7ce2b65> a lblodSubsidie:ApplicationStep;
       mu:uuid "89570d7e-1d96-451f-996f-0b87d7ce2b65";
       qb:order 0;
