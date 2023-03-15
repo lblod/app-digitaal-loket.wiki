@@ -35,9 +35,9 @@ This service helps manage the consumer-producer flow. The following services are
   my_service: 
     image: lblod/my_service
     volumes:
-		- ./some/config/path:/config
+	  - ./some/config/path:/config
     labels:
-      - "logging=true"
+	  - "logging=true"
     restart: always
     logging: *default-logging
 ```
@@ -135,6 +135,8 @@ After setting up the service, you can following these steps to test if everthing
 4. Check service logs and look for following line `Resource X succesfully healed`
 5. Check in frontend if everything is still working
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ### 🛠️ Development
 
 Information on how to setup development. Preferable with code examples
@@ -154,6 +156,7 @@ Information on how to setup development. Preferable with code examples
 ```
 
 Make sure you set port X to 8890 and check if something something. Trigger the service manually by doing X Y Z
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
   
 ### API 
 
@@ -164,6 +167,7 @@ N/A
 ##### Response
  201 Created
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 ### Usefull Queries
 #### List all exported resource
 ```sparql
@@ -189,5 +193,4 @@ DELETE WHERE{
 }
 ```
 
-
-
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
