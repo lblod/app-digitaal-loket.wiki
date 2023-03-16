@@ -169,6 +169,7 @@ N/A
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 ### Usefull Queries
+
 #### List all exported resource
 ```sparql
 SELECT ?exported WHERE {
