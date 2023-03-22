@@ -159,5 +159,5 @@ E.g. : Let's say CKB Aalst is sending a submission from Loket, organisations lin
 
 ### Relevant service
 
-Dispatcher for worship-submissions : See documentation (worship-submissions-graph-dispatcher-service)[https://github.com/lblod/worship-submissions-graph-dispatcher-service]
+Dispatcher for worship-submissions : See documentation [worship-submissions-graph-dispatcher-service](https://github.com/lblod/worship-submissions-graph-dispatcher-service)
 
