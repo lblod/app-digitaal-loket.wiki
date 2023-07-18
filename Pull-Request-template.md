@@ -1,26 +1,23 @@
  ## ID
- DL-0001
-
+ DL-5302
  ## Description
+ Add vgc criterion to thematische subsidy so vgc has access to the subsidy
 
- Please include a summary of the change and which issue is fixed. Please also include context.
 
  ## Type of change
 
  - [ ] Bug fix (non-breaking change which fixes an issue)
- - [ ] New feature (non-breaking change which adds functionality)
+ - [x] New feature (non-breaking change which adds functionality)
  - [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
  - [ ] Other
 
  ## Related services
 
- - deltanotifier
- - ...
+ - migrations
 
  ## How to test
 
- Please describe the tests that you ran to verify your changes. Provide instructions so we can reproduce. Please also list any relevant details for your test configuration
-
- ## Links to other PR's
-
- - http://github.com/PR/2314135
+ - Run the stack
+ - Make sure the new migration finishes running
+ - start frontend and log in as vlaamse gemeenschapscommissie
+ - go to 'add new subsidy' and make sure thematische subsidie is in the list
