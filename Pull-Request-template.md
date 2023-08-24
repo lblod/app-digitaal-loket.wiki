@@ -1,26 +1,33 @@
  ## ID
- DL-0001
+  DL-5280
 
  ## Description
 
- Please include a summary of the change and which issue is fixed. Please also include context.
+This PR adds all elements needed for filtering in the frontend. We used the search-query-management service and ember-submission-form-fields to generate the filtering form. 
 
  ## Type of change
 
  - [ ] Bug fix (non-breaking change which fixes an issue)
- - [ ] New feature (non-breaking change which adds functionality)
+ - [X] New feature (non-breaking change which adds functionality)
  - [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
  - [ ] Other
 
  ## Related services
 
- - deltanotifier
- - ...
+ - [search-query-management-service](https://github.com/lblod/toezicht-search-query-management-service)
 
  ## How to test
 
- Please describe the tests that you ran to verify your changes. Provide instructions so we can reproduce. Please also list any relevant details for your test configuration
+This PR should be tested together with the following frontend PR:
+- https://github.com/lblod/frontend-subsidiedatabank/pull/2
+
+To test:
+- setup app and frontend on correct branches
+- wait for migrations to run 
+- wait for delta-consumer to consume all data from loket
+- mock login to frontend
+- test all filters and see if they work
 
  ## Links to other PR's
 
- - http://github.com/PR/2314135
+ - https://github.com/lblod/frontend-subsidiedatabank/pull/2
