@@ -10,6 +10,13 @@ This guide will explain how to setup the consumer-producer flow locally. It will
 2. Recommended: Rsync data from DEV or QA server so that you have subsidies in your database. If no subsidie-submissions are present in your database when the initial sync happens then your publication graph will logically also not contain any subsidie-submissions. 
 
 This is not a problem. You can manually create subsidy submission through the frontend of loket. Just make sure to trigger a healing job so that that subsidy submission gets put in the PUBLICATION_GRAPH
+
+Triggering a healing-job:
+```bash
+# Dont forget to replace the container name if needed! (in this case ...-subsidies)
+docker-compose exec delta-producer-background-jobs-initiator-subsidies wget --post-data "" http://localhost/healing-jobs
+```
+
 3. Add the following `docker-compose.override.yml` file
 ```yml
 services:
