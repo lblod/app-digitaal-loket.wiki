@@ -52,9 +52,8 @@ services:
   subsidies-consumer:
     environment:
       DCR_SYNC_BASE_URL: 'http://my-ip:90/' # replace my-ip by your machines ip (hostname -I | awk '{print $1}')
-      DCR_DISABLE_DELTA_INGEST: "true"
       DCR_DISABLE_INITIAL_SYNC: "false"
-      DCR_WAIT_FOR_INITIAL_SYNC: 'false'
+      DCR_WAIT_FOR_INITIAL_SYNC: 'true'
       # KEY: "subsidy-key" Optional if the producer is protected
       # DCR_SYNC_LOGIN_ENDPOINT: http://my-ip:90/sync/subsidies/login' # replace ip and endpoint
       # DCR_START_FROM_DELTA_TIMESTAMP: "2020-01-01T16:26:00.596Z" #optional, also consume data in the past as early as 2020. 
