@@ -25,12 +25,12 @@ services:
       WAIT_FOR_INITIAL_SYNC: 'false' # dont preform an initial sync, just start ingesting data from now()
       KEY: "subsidy-key" # the key that protects the publication endpoint from unauthorized access
 
-  # OPTIONAL: allows you to access the frontend on port 99
+  # OPTIONAL: allows you to access the frontend on port 99 (specific to app-digitaal-loket)
   loket:
     ports: 
       - "99:80"
 
-  # OPTIONAL: allows you to inspect healing/dump jobs on port 85
+  # OPTIONAL: allows you to inspect healing/dump jobs on port 85 (specific to app-digitaal-loket)
   dashboard:
     ports: 
       - "85:80"
