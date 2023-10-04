@@ -52,33 +52,13 @@ WHERE {
 }
 ```
 
+Other usefull way to check what is happening:
+`docker-compose logs --tail=100 -f delta-producer-publication-graph-maintainer-subsidies` 
 
-3. Add the following `docker-compose.override.yml` file
-```yml
-services:
-  delta-producer-background-jobs-initiator-subsidies:
-    environment:
-      START_INITIAL_SYNC: 'true' # We want to start a sync job as soon as the app starts
-      # KEY: "subsidy-key" Optional if you want to protect the PUBLICATION_GRAPH
-
-```
-
-4. run `docker-compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.override.yml up -d`
-5. Check the logs: `docker-compose logs --tail=100 -f delta-producer-publication-graph-maintainer-subsidies` 
- 
-   If you see the logs moving very fast then the task is still running and you will have to wait for it to finish. The task is finished when their are no remaining tasks in the queue. You should see the following line:
+If you see the logs moving very fast then the task is still running and you will have to wait for it to finish. The task is finished when their are no remaining tasks in the queue. You should see the following line:
   `default-processing-queue: Remaining number of tasks 0`
+ 
 
-6. Check for data inside the PUBLICATION_GRAPH.
-   !important: your stack might be running a seperate publication-database!
-   ```sparql
-   SELECT (COUNT(*) AS ?tripleCount)
-   WHERE {
-     GRAPH <http://redpencil.data.gift/id/deltas/producer/subsidies-deltas> {
-       ?subject ?predicate ?object
-     }
-   }
-   ```
 ## Consumer side
 
 1. Checkout master or development
