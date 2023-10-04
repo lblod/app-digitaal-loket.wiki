@@ -5,17 +5,53 @@ This guide will explain how to setup the consumer-producer flow locally. It will
 ## Producer side
 
 1. Checkout master or development
-2. Recommended: Rsync data from DEV or QA server so that you have subsidies in your database. If no subsidie-submissions are present in your database when the initial sync happens then your publication graph will logically also not contain any subsidie-submissions. 
+2. Create a new docker bridge network: `docker network create deltas-sync`
+3. Add the following docker-compose.override.yml file:
+```yml
+services:
+  # You want to add the identifier to the deltas-sync network 
+  # In the delta-sync network this will alias the identifier as: "producer-identifier"
+  identifier:
+    networks:
+      deltas-sync:
+        aliases:
+          - producer-identifier 
+      default:
+        aliases:
+          - identifier
 
-This is not a problem. You can manually create subsidy submission through the frontend of loket. Just make sure to trigger a healing job so that that subsidy submission get detected and put in the PUBLICATION_GRAPH
+  delta-producer-publication-graph-maintainer-subsidies:
+    environment:
+      WAIT_FOR_INITIAL_SYNC: 'false' # dont preform an initial sync, just start ingesting data from now()
+      KEY: "subsidy-key" # the key that protects the publication endpoint from unauthorized access
 
-Triggering a healing-job:
-```bash
-# Dont forget to replace the container name if needed! (in this case ...-subsidies)
-docker-compose exec delta-producer-background-jobs-initiator-subsidies wget --post-data="" http://localhost/healing-jobs
+  # OPTIONAL: allows you to access the frontend on port 99
+  loket:
+    ports: 
+      - "99:80"
+
+  # OPTIONAL: allows you to inspect healing/dump jobs on port 85
+  dashboard:
+    ports: 
+      - "85:80"
 ```
 
-tip: app-digitaal-loket has the dashboard app running on port 85. There you can see if the healing job was successfull or not. Make sure to login as ABB! http://localhost:85/jobs?operationValue=healing. 
+4. `docker-compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.override.yml up -d`
+5. Create a resource in the frontend that you want to publish. In our case a new subsidy submission. As soon as you do this, deltas get triggered and a new delta.json file gets created in `data/files/deltas/subsidies` that is timestampt. This file will later be used by the producer to know which new resources it should consume. 
+
+6. You can also verify the publication database to know if your resource is being published. 
+!important: publication-triplestore != database. They might be running on different ports!
+
+Check for data in publication triplestore. Endpoint for loket is http://localhost:8891/sparql (instead of 8890)
+```sparql
+SELECT (COUNT(*) AS ?tripleCount)
+WHERE {
+  GRAPH ?g {
+    ?subject ?predicate ?object
+  }
+}
+```
+
 
 3. Add the following `docker-compose.override.yml` file
 ```yml
@@ -51,15 +87,32 @@ services:
 services:
   subsidies-consumer:
     environment:
-      DCR_SYNC_BASE_URL: 'http://my-ip:90/' # replace my-ip by your machines ip (hostname -I | awk '{print $1}')
-      DCR_DISABLE_INITIAL_SYNC: "false"
-      DCR_WAIT_FOR_INITIAL_SYNC: 'true'
-      # KEY: "subsidy-key" Optional if the producer is protected
-      # DCR_SYNC_LOGIN_ENDPOINT: http://my-ip:90/sync/subsidies/login' # replace ip and endpoint
-      # DCR_START_FROM_DELTA_TIMESTAMP: "2020-01-01T16:26:00.596Z" #optional, also consume data in the past as early as 2020. 
+      BATCH_SIZE: "500"
+      DCR_SYNC_BASE_URL: 'http://producer-identifier/'
+      DCR_DISABLE_INITIAL_SYNC: "true" # We dont want to ingest all data from the start. Just future data. 
+      DCR_WAIT_FOR_INITIAL_SYNC: "false" # by default, the service will not start ingesting until the initial sync is done. We dont want to wait.
+      DCR_SECRET_KEY: "subsidy-key" # This has to match the one one the producer side!!
+      DCR_SYNC_LOGIN_ENDPOINT: "http://producer-identifier/sync/subsidies/login" # login endpoint. Check the dispatcher of loket
+      DCR_START_FROM_DELTA_TIMESTAMP: "2023-01-01" # set to todays date
+    networks:
+      - default
+      - deltas-sync
+
+networks:
+  deltas-sync:
+    external:
+      name: deltas-sync
 
 ```
+3. `docker-compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.override.yml up -d`
+4. The best way to know if this are working is by checking the delta-consumer logs `docker-compose logs --tail=500 -f subsidies-consumer`
+   Its important to look through them thoroughly. Normally if there are delta-files on the producer side:
+   example: `delta-2023-01-01T12:21:01.404Z-0.json`
+   and you have set the timestamp to to today: `DCR_START_FROM_DELTA_TIMESTAMP: "2023-01-01"`. It should pick those up and start ingesting data from that day and onward (future data too). 
 
-   
+By default the delta-consumer syncs every minute but you can change that by changing the following env
+`DCR_CRON_PATTERN_DELTA_SYNC (default: 0 * * * * *)`
 
+5. Verify the data has been consumed. Either through the frontend or sparql query.
 
+If you find any issues in this guide, please feel free to either update it or open an issue.
