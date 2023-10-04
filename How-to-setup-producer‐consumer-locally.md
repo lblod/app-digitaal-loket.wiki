@@ -1,6 +1,6 @@
 # Local producer-consumer setup
 
-This guide will explain how to setup the consumer-producer flow locally. It will use app-digitaal-loket and app-subsidiedatabank as an example. In this situation app-digitaal-loket produces subsidie-submissions that app-subsidiedatabank wants to consume. This assumes that the producer already maintains a producer graph with the data that the subsidiedatabank wants to consume. We will be using docker-compose.override.yml to get things working. 
+This guide will explain how to setup the consumer-producer flow locally. It will use app-digitaal-loket and app-subsidiedatabank as an example. In this situation app-digitaal-loket produces subsidie-submissions that app-subsidiedatabank wants to consume. We will be using docker-compose.override.yml to get things working. 
 
 ## Producer side
 
