@@ -22,7 +22,7 @@ services:
 
   delta-producer-publication-graph-maintainer-subsidies:
     environment:
-      WAIT_FOR_INITIAL_SYNC: 'false' # dont preform an initial sync, just start ingesting data from now()
+      WAIT_FOR_INITIAL_SYNC: 'false' # don't preform an initial sync, just start ingesting data from now()
       KEY: "subsidy-key" # the key that protects the publication endpoint from unauthorized access
 
   # OPTIONAL: allows you to access the frontend on port 99 (specific to app-digitaal-loket)
@@ -34,10 +34,15 @@ services:
   dashboard:
     ports: 
       - "85:80"
+
+networks:
+  deltas-sync:
+    external:
+      name: deltas-sync
 ```
 
 4. `docker-compose -f docker-compose.yml -f docker-compose.dev.yml -f docker-compose.override.yml up -d`
-5. Create a resource in the frontend that you want to publish. In our case a new subsidy submission. As soon as you do this, deltas get triggered and a new delta.json file gets created in `data/files/deltas/subsidies` that is timestampt. This file will later be used by the producer to know which new resources it should consume. 
+5. Create a resource in the frontend that you want to publish. In our case a new subsidy submission. As soon as you do this, deltas get triggered and a new delta.json file gets created in `data/files/deltas/subsidies` that is timestamped. This file will later be used by the producer to know which new resources it should consume. 
 
 6. You can also verify the publication database to know if your resource is being published. 
 !important: publication-triplestore != database. They might be running on different ports!
@@ -69,8 +74,8 @@ services:
     environment:
       BATCH_SIZE: "500"
       DCR_SYNC_BASE_URL: 'http://producer-identifier/'
-      DCR_DISABLE_INITIAL_SYNC: "true" # We dont want to ingest all data from the start. Just future data. 
-      DCR_WAIT_FOR_INITIAL_SYNC: "false" # by default, the service will not start ingesting until the initial sync is done. We dont want to wait.
+      DCR_DISABLE_INITIAL_SYNC: "true" # We don't want to ingest all data from the start. Just future data. 
+      DCR_WAIT_FOR_INITIAL_SYNC: "false" # by default, the service will not start ingesting until the initial sync is done. We don't want to wait.
       DCR_SECRET_KEY: "subsidy-key" # This has to match the one one the producer side!!
       DCR_SYNC_LOGIN_ENDPOINT: "http://producer-identifier/sync/subsidies/login" # login endpoint. Check the dispatcher of loket
       DCR_START_FROM_DELTA_TIMESTAMP: "2023-01-01" # set to todays date
@@ -88,9 +93,9 @@ networks:
 4. The best way to know if this are working is by checking the delta-consumer logs `docker-compose logs --tail=500 -f subsidies-consumer`
    Its important to look through them thoroughly. Normally if there are delta-files on the producer side:
    example: `delta-2023-01-01T12:21:01.404Z-0.json`
-   and you have set the timestamp to to today: `DCR_START_FROM_DELTA_TIMESTAMP: "2023-01-01"`. It should pick those up and start ingesting data from that day and onward (future data too). 
+   and you have set the timestamp to today: `DCR_START_FROM_DELTA_TIMESTAMP: "2023-01-01"`. It should pick those up and start ingesting data from that day and onward (future data too). 
 
-By default the delta-consumer syncs every minute but you can change that by changing the following env
+By default the delta-consumer syncs every minute but you can change that by changing the following env variable
 `DCR_CRON_PATTERN_DELTA_SYNC (default: 0 * * * * *)`
 
 5. Verify the data has been consumed. Either through the frontend or sparql query.
