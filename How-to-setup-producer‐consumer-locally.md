@@ -78,7 +78,7 @@ services:
       DCR_WAIT_FOR_INITIAL_SYNC: "false" # by default, the service will not start ingesting until the initial sync is done. We don't want to wait.
       DCR_SECRET_KEY: "subsidy-key" # This has to match the one one the producer side!!
       DCR_SYNC_LOGIN_ENDPOINT: "http://producer-identifier/sync/subsidies/login" # login endpoint. Check the dispatcher of loket
-      DCR_START_FROM_DELTA_TIMESTAMP: "2023-01-01" # set to todays date
+      DCR_START_FROM_DELTA_TIMESTAMP: "2023-01-01" # date from which to start to consume deltas. for today = (new Date() - 1 day). 
     networks:
       - default
       - deltas-sync
