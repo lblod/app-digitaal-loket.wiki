@@ -19,7 +19,7 @@ We will be creating a simple form called **practice** that has 1 subsidy step **
 
 ### Folder and Files
 
-Let open app-digitaal-loket repo and create the necessary folder and files for our new practice subsidie. Subsidie forms are created under `/config/subsidie-application-management/forms/`. You should normally already see a couple of folders inside there. This is where our new subsidie form will exist.
+Open the app-digitaal-loket repo and create the necessary folder and files for our new practice subsidie. Subsidie forms are created under `/config/subsidie-application-management/forms/`. You should normally already see a couple of folders inside there. This is where our new subsidie form will exist.
 
 ![image](https://user-images.githubusercontent.com/52280338/168999457-13a9809d-47d4-4abc-b3cf-abc8f78b3546.png)
 
