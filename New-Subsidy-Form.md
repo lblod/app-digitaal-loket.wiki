@@ -27,7 +27,7 @@ Open the app-digitaal-loket repo and create the necessary folder and files for o
 
 `/config/subsidie-application-management-service/forms/${FORM-NAME}/${STEP-NAME}/versions/${VERSION-DATE}/`
 
-Lets create the folder structure following the template above and create 2 files in it: form.json` & `form.ttl`
+Lets create the folder structure following the template above and create 2 files in it: `form.json` & `form.ttl`
 
 **FORM-NAME:** Is the name of the form, in our case `practice`.
 
