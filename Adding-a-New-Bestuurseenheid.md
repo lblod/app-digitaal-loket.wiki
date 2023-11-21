@@ -1,6 +1,4 @@
-# Fetch Information from Organisatie-Portaal
-
-## Query the organization
+## Query the organization from OP (Organisatie-Portaal)
 
 ## Query the bestuursorganen pointing to this organization
 
