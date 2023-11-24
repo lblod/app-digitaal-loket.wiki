@@ -6,4 +6,57 @@
 
 ### Note: Different data types between Loket and OP
 
+#### <http://data.vlaanderen.be/ns/mandaat#bindingStart>
+
+In OP, this predicate uses **http://www.w3.org/2001/XMLSchema#dateTime** (e.g., "2019-01-01T00:00:00"^^xsd:dateTime) whereas Loket uses **http://www.w3.org/2001/XMLSchema#date** (e.g., "2019-01-01T00:00:00"^^xsd:date). 
+
 ## Add mock user rights to the organization
+
+New organizations have to be given mock-user rights for them to show up when accessing `/mock-login`.
+
+The migration query has the following form:
+```
+PREFIX mu:      <http://mu.semte.ch/vocabularies/core/>
+PREFIX ext:     <http://mu.semte.ch/vocabularies/ext/>
+PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX besluit: <http://data.vlaanderen.be/ns/besluit#>
+PREFIX mandaat: <http://data.vlaanderen.be/ns/mandaat#>
+PREFIX foaf:    <http://xmlns.com/foaf/0.1/>
+
+INSERT {
+  GRAPH ?g {
+    ?persoon a foaf:Person ;
+      mu:uuid ?uuidPersoon ;
+      foaf:firstName ?classificatie ;
+      foaf:familyName ?naam ;
+      foaf:member <http://data.lblod.info/id/bestuurseenheden/UUID> ;
+      foaf:account ?account .
+
+    ?account a foaf:OnlineAccount ;
+      mu:uuid ?uuidAccount ;
+      foaf:accountServiceHomepage <https://github.com/lblod/mock-login-service> ;
+      ext:sessionRole "LoketLB-toezichtGebruiker", "LoketLB-bbcdrGebruiker", "LoketLB-mandaatGebruiker", "LoketLB-berichtenGebruiker", "LoketLB-leidinggevendenGebruiker", "LoketLB-personeelsbeheer", "LoketLB-subsidies" .
+  }
+}
+WHERE {
+  <http://data.lblod.info/id/bestuurseenheden/UUID> a besluit:Bestuurseenheid ;
+    skos:prefLabel ?naam ;
+    besluit:classificatie/skos:prefLabel ?classificatie .
+
+  BIND(CONCAT(?classificatie, " ", ?naam) AS ?volledigeNaam)
+  BIND(MD5(?volledigeNaam) AS ?uuidPersoon)
+  BIND(MD5(CONCAT(?volledigeNaam,"ACCOUNT")) AS ?uuidAccount)
+  BIND(IRI(CONCAT("http://data.lblod.info/id/persoon/", ?uuidPersoon)) AS ?persoon)
+  BIND(IRI(CONCAT("http://data.lblod.info/id/account/", ?uuidAccount)) AS ?account)
+
+  VALUES ?g {
+    <http://mu.semte.ch/graphs/organizations/UUID>
+    <http://mu.semte.ch/graphs/public>
+  }
+}
+```
+
+Replace UUID with an actual generated UUID.
+
+The [following PR](https://github.com/lblod/app-digitaal-loket/pull/482/files#diff-ea9ea7ac66474eb6e47cbc13e15952478db2baf2c11bfd54f002ddf070dfda09) provides a reference. 
