@@ -8,7 +8,7 @@
 
 #### <http://data.vlaanderen.be/ns/mandaat#bindingStart>
 
-In OP, this predicate uses **http://www.w3.org/2001/XMLSchema#dateTime** (e.g., "2019-01-01T00:00:00"^^xsd:dateTime) whereas Loket uses **http://www.w3.org/2001/XMLSchema#date** (e.g., "2019-01-01T00:00:00"^^xsd:date). 
+In OP, this predicate uses **http://www.w3.org/2001/XMLSchema#dateTime** (e.g., `"2019-01-01T00:00:00"^^xsd:dateTime`) whereas Loket uses **http://www.w3.org/2001/XMLSchema#date** (e.g., `"2019-01-01T00:00:00"^^xsd:date`). 
 
 ## Add mock user rights to the organization
 
