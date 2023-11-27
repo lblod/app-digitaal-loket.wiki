@@ -28,13 +28,13 @@ Where `BESTUURSORGANEN_URI` is the bestuursorgaan URI obtained from the previous
 
 ## Add aforementioned info to a new migration
 
-### Note: Different data types between Loket and OP
+> ⚠️ Some data types differ between Loket and OP
 
 | Data Type  | Loket  | OP  |
 |---|---|---|
 | Date | http://www.w3.org/2001/XMLSchema#date | http://www.w3.org/2001/XMLSchema#dateTime |
 
-### Note: Different predicates between Loket and OP
+> ⚠️ Some predicates differ between Loket and OP
 
 | Predicate  | Loket  | OP  |
 |---|---|---|
