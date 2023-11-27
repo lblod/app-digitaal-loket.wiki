@@ -1,16 +1,47 @@
 ## Query the organization from OP (Organisatie-Portaal)
 
-## Query the bestuursorganen pointing to this organization
+The ticket description should either have the URI of the bestuurseenheid in OP or a link containing its UUID. 
+
+## Query the relevant bestuursorganen and bestuursorganen in tijd
+
+After obtaining the URI, you need to fetch the bestuursorganen and bestuursorganen in tijd.
+
+### Bestuursorganen
+
+```
+SELECT ?s WHERE {
+  ?s <http://data.vlaanderen.be/ns/besluit#bestuurt> <BESTUURSEENHEID_URI> .
+}
+```
+
+Where `BESTUURSEENHEID_URI` is the bestuurseenheid URI obtained above.
+
+### Bestuursorganen in Tijd
+
+```
+SELECT ?s WHERE {
+  ?s <http://data.vlaanderen.be/ns/mandaat#isTijdspecialisatieVan> <BESTUURSORGANEN_URI> .
+}
+```
+
+Where `BESTUURSORGANEN_URI` is the bestuursorgaan URI obtained from the previous query.
 
 ## Add aforementioned info to a new migration
 
 ### Note: Different data types between Loket and OP
 
-| Predicate  | Loket  | OP  |
+| Data Type  | Loket  | OP  |
 |---|---|---|
 | Date | http://www.w3.org/2001/XMLSchema#date | http://www.w3.org/2001/XMLSchema#dateTime |
+
+### Note: Different predicates between Loket and OP
+
+| Predicate  | Loket  | OP  |
+|---|---|---|
 | Classificatie  | http://data.vlaanderen.be/ns/besluit#classificatie  | http://www.w3.org/ns/org#classification  |
 | isTijdSpecialisatieVan  | http://data.vlaanderen.be/ns/mandaat#isTijdspecialisatieVan  | https://data.vlaanderen.be/ns/generiek#isTijdspecialisatieVan  |
+
+The [following PR file](https://github.com/lblod/app-digitaal-loket/pull/482/files#diff-aac46d053e98fd920e0954b786c8e01626f727db105fb8073d36dbb9939e26b7) provides a reference.
 
 ## Add mock user rights to the organization
 
@@ -61,4 +92,4 @@ WHERE {
 
 Replace UUID with an actual generated UUID.
 
-The [following PR](https://github.com/lblod/app-digitaal-loket/pull/482/files#diff-ea9ea7ac66474eb6e47cbc13e15952478db2baf2c11bfd54f002ddf070dfda09) provides a reference. 
+The [following PR file](https://github.com/lblod/app-digitaal-loket/pull/482/files#diff-ea9ea7ac66474eb6e47cbc13e15952478db2baf2c11bfd54f002ddf070dfda09) provides a reference. 
