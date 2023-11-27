@@ -6,9 +6,11 @@
 
 ### Note: Different data types between Loket and OP
 
-#### `http://data.vlaanderen.be/ns/mandaat#bindingStart`
-
-In OP, this predicate uses **http://www.w3.org/2001/XMLSchema#dateTime** (e.g., `"2019-01-01T00:00:00"^^xsd:dateTime`) whereas Loket uses **http://www.w3.org/2001/XMLSchema#date** (e.g., `"2019-01-01T00:00:00"^^xsd:date`). 
+| Predicate  | Loket  | OP  |
+|---|---|---|
+| Date | http://www.w3.org/2001/XMLSchema#date | http://www.w3.org/2001/XMLSchema#dateTime |
+| Classificatie  | http://data.vlaanderen.be/ns/besluit#classificatie  | http://www.w3.org/ns/org#classification  |
+| isTijdSpecialisatieVan  | http://data.vlaanderen.be/ns/mandaat#isTijdspecialisatieVan  | https://data.vlaanderen.be/ns/generiek#isTijdspecialisatieVan  |
 
 ## Add mock user rights to the organization
 
