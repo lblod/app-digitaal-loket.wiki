@@ -1,4 +1,4 @@
-## Query the organization from OP (Organisatie-Portaal)
+## Query the bestuurseenheid from OP (Organisatie-Portaal)
 
 The ticket description should either have the URI of the bestuurseenheid in OP or a link containing its UUID. 
 
@@ -43,7 +43,9 @@ Where `BESTUURSORGANEN_URI` is the bestuursorgaan URI obtained from the previous
 
 The [following PR file](https://github.com/lblod/app-digitaal-loket/pull/482/files#diff-aac46d053e98fd920e0954b786c8e01626f727db105fb8073d36dbb9939e26b7) provides a reference.
 
-## Add mock user rights to the organization
+## Add personeelsaantallen
+
+## Add mock user rights to the bestuurseenheid
 
 New organizations have to be given mock-user rights for them to show up when accessing `/mock-login`.
 
