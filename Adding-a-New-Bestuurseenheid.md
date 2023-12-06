@@ -34,6 +34,8 @@ Where `BESTUURSORGANEN_URI` is the bestuursorgaan URI obtained from the previous
 |---|---|---|
 | Date | http://www.w3.org/2001/XMLSchema#date | http://www.w3.org/2001/XMLSchema#dateTime |
 
+<br/>
+
 > ⚠️ Some predicates differ between Loket and OP:
 
 | Predicate  | Loket  | OP  |
