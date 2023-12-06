@@ -47,6 +47,8 @@ The [following PR file](https://github.com/lblod/app-digitaal-loket/pull/482/fil
 
 ## Add personeelsaantallen
 
+TODO
+
 ## Add mock user rights to the bestuurseenheid
 
 New organizations have to be given mock-user rights for them to show up when accessing `/mock-login`.
