@@ -34,6 +34,8 @@ Where `BESTUURSORGANEN_URI` is the bestuursorgaan URI obtained from the previous
 |---|---|---|
 | Date | http://www.w3.org/2001/XMLSchema#date | http://www.w3.org/2001/XMLSchema#dateTime |
 
+The date coming from OP will look like this: `"2019-01-01T00:00:00"^^xsd:dateTime`. When copying it over to the Loket side, make sure to remove the time portion when using the `xsd:date` data type (i.e., `"2019-01-01"^^xsd:date`) ; otherwise, it will break automatic propagation to `https://leidinggevenden.lokaalbestuur.vlaanderen.be/` and subsequently `https://gelinkt-notuleren.vlaanderen.be/login`.
+
 <br/>
 
 > ⚠️ Some predicates differ between Loket and OP:
