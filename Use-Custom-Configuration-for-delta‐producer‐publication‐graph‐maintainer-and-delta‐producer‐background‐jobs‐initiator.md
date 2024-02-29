@@ -6,6 +6,7 @@ There are some properties (keys) for `delta-producer-publication-graph-maintaine
 
 To override this service's configuration:
 * Add a `config.override.json` file inside `config/delta-producer/publication-graph-maintainer/`
+    - This file contains the original configuration in addition to the properties you want to be modified/added.
 * Add the following listing to your `docker-compose.override.yml`:
 
 ```yaml
@@ -19,6 +20,7 @@ services:
 
 To override this service's configuration:
 * Add a `config.override.json` file inside `config/delta-producer/background-jobs-initiator/`
+    - This file contains the original configuration in addition to the properties you want to be modified/added.
 * Add the following listing to your `docker-compose.override.yml`:
 
 ```yaml
