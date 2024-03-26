@@ -20,7 +20,7 @@ Where `BESTUURSEENHEID_URI` is the bestuurseenheid URI obtained above.
 
 ```
 SELECT ?s WHERE {
-  ?s <http://data.vlaanderen.be/ns/mandaat#isTijdspecialisatieVan> <BESTUURSORGANEN_URI> .
+  ?s <https://data.vlaanderen.be/ns/generiek#isTijdspecialisatieVan> <BESTUURSORGANEN_URI> .
 }
 ```
 
