@@ -98,6 +98,6 @@ WHERE {
 }
 ```
 
-Replace UUID with an actual generated UUID.
+Replace UUID with an actual generated UUID, or with the uuid provided to you in the ticket.
 
 The [following PR file](https://github.com/lblod/app-digitaal-loket/pull/482/files#diff-ea9ea7ac66474eb6e47cbc13e15952478db2baf2c11bfd54f002ddf070dfda09) provides a reference. 
