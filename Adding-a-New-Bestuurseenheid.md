@@ -49,7 +49,27 @@ The [following PR file](https://github.com/lblod/app-digitaal-loket/pull/482/fil
 
 ## Add personeelsaantallen
 
-TODO
+`Personeelsaantallen` can be added using [loket-cli](https://github.com/lblod/loket-cli); this repository allows a user to define some organization parameters inside a `.cvs` file; after which, the necessary `.ttl` and `.graph` files will be automatically generated.
+
+As an example, [this PR](https://github.com/lblod/app-digitaal-loket/pull/549) added a new `OCMW vereniging`. In order to generate the necessary data, you must first clone the `loket-cli` repo and make sure to have a `personeelsaantallen.csv` file inside `data/`. For the linked PR, this was the input data:
+
+```csv
+"http://data.lblod.info/id/bestuurseenheden/384b48dc-6860-49b4-a9ef-efa557299950","OCMW vereniging","Ter Lembeek","384b48dc-6860-49b4-a9ef-efa557299950"
+```
+
+This data corresponds to the following:
+
+```csv
+URI OF ORGANIZATION, TYPE OF ORGANIZATION, NAME OF ORGANIZATION, UUID OF ORGANIZATION
+```
+
+After filling the needed data, run the following command:
+
+```sh
+docker run -v $PWD/data:/data --rm -it lblod/loket-cli create_personeelsaantallen_for_csv
+```
+
+Running this will create a `.ttl` and `.graph` file inside `data/`; make sure to copy these files to your migration folder in `app-digitaal-loket`.
 
 ## Add mock user rights to the bestuurseenheid
 
