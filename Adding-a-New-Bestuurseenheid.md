@@ -8,7 +8,7 @@ After obtaining the URI, you need to fetch the bestuursorganen and bestuursorgan
 
 ### Bestuursorganen
 
-```
+```sparql
 SELECT ?s WHERE {
   ?s <http://data.vlaanderen.be/ns/besluit#bestuurt> <BESTUURSEENHEID_URI> .
 }
@@ -18,7 +18,7 @@ Where `BESTUURSEENHEID_URI` is the bestuurseenheid URI obtained above.
 
 ### Bestuursorganen in Tijd
 
-```
+```sparql
 SELECT ?s WHERE {
   ?s <https://data.vlaanderen.be/ns/generiek#isTijdspecialisatieVan> <BESTUURSORGANEN_URI> .
 }
@@ -65,7 +65,7 @@ URI OF ORGANIZATION, TYPE OF ORGANIZATION, NAME OF ORGANIZATION, UUID OF ORGANIZ
 
 After filling the needed data, run the following command:
 
-```sh
+```bash
 docker run -v $PWD/data:/data --rm -it lblod/loket-cli create_personeelsaantallen_for_csv
 ```
 
@@ -76,7 +76,7 @@ Running this will create a `.ttl` and `.graph` file inside `data/`; make sure to
 New organizations have to be given mock-user rights for them to show up when accessing `/mock-login`.
 
 The migration query has the following form:
-```
+```sparql
 PREFIX mu:      <http://mu.semte.ch/vocabularies/core/>
 PREFIX ext:     <http://mu.semte.ch/vocabularies/ext/>
 PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
