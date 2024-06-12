@@ -24,7 +24,23 @@ SELECT ?s WHERE {
 }
 ```
 
+or
+
+```sparql
+SELECT DISTINCT ?s ?o WHERE {
+  VALUES ?o {
+    <BESTUURSORGANEN_URI_1>
+    <BESTUURSORGANEN_URI_2>
+    <BESTUURSORGANEN_URI_3>
+  }
+
+  ?s <https://data.vlaanderen.be/ns/generiek#isTijdspecialisatieVan> ?o .
+}
+```
+
 Where `BESTUURSORGANEN_URI` is the bestuursorgaan URI obtained from the previous query.
+
+The second query allows you to congregate all bestuursorganen URIs obtained from the previous step and obtain their respective bestuursorganen in tijd (if any exist).
 
 ## Add aforementioned info to a new migration
 
