@@ -182,7 +182,7 @@ INSERT DATA {
     <http://data.lblod.info/id/notification-rule/{NOTIFICATION_RULE_UUID}>
       a rule:NotificationRule ;
       mu:uuid "{NOTIFICATION_RULE_UUID}" ;
-      besluit:decidableBy <{BESTUURSEENHEID_CLASSIFICATIE_CODE_URI>;
+      besluit:decidableBy <http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/{BCC_UUID}>;
       besluit:obligationToReport "true"^^xsd:boolean .
   }
 }
@@ -190,7 +190,7 @@ INSERT DATA {
 
 First thing to note is that the `{NBDT_UUID}` value (actually the whole URI) **MUST** be the same as the one you specified when building the form in the `form:customValue` subject under `form:ConditionalFieldGroup`. The same goes for the concept-scheme URI. This does not have a placeholder as the uri of the `concept-scheme` is the one of **Type Dossier**. `{FORM_NAME}` is the label that will appear when opening the **Type Dossier** dropdown.
 
-There is then the `<http://lblod.data.gift/vocabularies/besluit/decidableBy>` prefix. This prefix will decide who will be able to see the new form option under the **Type Dossier** dropdown. You can add as many `decidableBy` triples as you want. Enter the UUID of the `bestuurseenheidClassificatie` you want the form to be visible to, and you should see the option appear when logging in as a bestuurseenheid that has that classificatie.
+There is then the `besluit:notificationRule` predicate which links the `BesluitDocumentType` to a `NotificationRule`. A `NotificationRule` determines who will be able to see the form through the `besluit:decidableBy` predicate, which points to a `BestuurseenheidClassificatieCode`.
 
 The complete migration file should now look something like this:
 
@@ -202,6 +202,10 @@ PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
 PREFIX dbpedia: <http://dbpedia.org/resource/>
 PREFIX dct:     <http://purl.org/dc/terms/>
 PREFIX ext:     <http://mu.semte.ch/vocabularies/ext/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX besluit: <http://lblod.data.gift/vocabularies/besluit/>
+PREFIX rule: <http://lblod.data.gift/vocabularies/notification/>
 
 INSERT DATA{
   GRAPH <http://mu.semte.ch/graphs/public> {
@@ -221,13 +225,18 @@ INSERT DATA{
 
 INSERT DATA {
   GRAPH <http://mu.semte.ch/graphs/public> {
-    <https://data.vlaanderen.be/id/concept/BesluitDocumentType/{NBDT_UUID}> a <http://www.w3.org/2000/01/rdf-schema#Class>, <http://www.w3.org/2004/02/skos/core#Concept>;
-      <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.vlaanderen.be/id/conceptscheme/BesluitDocumentType>;
-      <http://www.w3.org/2004/02/skos/core#inScheme> <http://lblod.data.gift/concept-schemes/71e6455e-1204-46a6-abf4-87319f58eaa5>, <https://data.vlaanderen.be/id/conceptscheme/BesluitDocumentType>;
+    <https://data.vlaanderen.be/id/concept/BesluitDocumentType/{NBDT_UUID}> a rdfs:Class, skos:Concept;
+      skos:topConceptOf <https://data.vlaanderen.be/id/conceptscheme/BesluitDocumentType>;
+      skos:inScheme <http://lblod.data.gift/concept-schemes/71e6455e-1204-46a6-abf4-87319f58eaa5>, <https://data.vlaanderen.be/id/conceptscheme/BesluitDocumentType>;
 
-      <http://mu.semte.ch/vocabularies/core/uuid> "{NBDT_UUID}";
-      <http://lblod.data.gift/vocabularies/besluit/decidableBy> <http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/{BCC_UUID}>;
-      <http://www.w3.org/2004/02/skos/core#prefLabel> "{FORM_NAME}" .
+      mu:uuid "{NBDT_UUID}";
+      skos:prefLabel "{FORM_NAME}";
+      besluit:notificationRule <http://data.lblod.info/id/notification-rule/{NOTIFICATION_RULE_UUID}> .
+    <http://data.lblod.info/id/notification-rule/{NOTIFICATION_RULE_UUID}>
+      a rule:NotificationRule ;
+      mu:uuid "{NOTIFICATION_RULE_UUID}" ;
+      besluit:decidableBy <http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/{BCC_UUID}>;
+      besluit:obligationToReport "true"^^xsd:boolean .
   }
 }
 ```
