@@ -75,6 +75,7 @@ For `form:customValue`, we want to add a new `BesluitDocumentType` (NBDT):
 ```turtle
 form:customValue <https://data.vlaanderen.be/id/concept/BesluitDocumentType/{NBDT_UUID}> ;
 ```
+The attached form will only be shown when this `form:customValue` is selected in the **Type Dossier** dropdown.
 
 Note: we will need the new `BesluitDocumentType` URI later on to define who can view the new form option.
 
@@ -163,15 +164,26 @@ INSERT DATA{
 In the same file under the `INSERT DATA`` query, we can add the following snippet:
 
 ```sparql
+PREFIX mu: <http://mu.semte.ch/vocabularies/core/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX besluit: <http://lblod.data.gift/vocabularies/besluit/>
+PREFIX rule: <http://lblod.data.gift/vocabularies/notification/>
+
 INSERT DATA {
   GRAPH <http://mu.semte.ch/graphs/public> {
-    <https://data.vlaanderen.be/id/concept/BesluitDocumentType/{NBDT_UUID}> a <http://www.w3.org/2000/01/rdf-schema#Class>, <http://www.w3.org/2004/02/skos/core#Concept>;
-      <http://www.w3.org/2004/02/skos/core#topConceptOf> <https://data.vlaanderen.be/id/conceptscheme/BesluitDocumentType>;
-      <http://www.w3.org/2004/02/skos/core#inScheme> <http://lblod.data.gift/concept-schemes/71e6455e-1204-46a6-abf4-87319f58eaa5>, <https://data.vlaanderen.be/id/conceptscheme/BesluitDocumentType>;
+    <https://data.vlaanderen.be/id/concept/BesluitDocumentType/{NBDT_UUID}> a rdfs:Class, skos:Concept;
+      skos:topConceptOf <https://data.vlaanderen.be/id/conceptscheme/BesluitDocumentType>;
+      skos:inScheme <http://lblod.data.gift/concept-schemes/71e6455e-1204-46a6-abf4-87319f58eaa5>, <https://data.vlaanderen.be/id/conceptscheme/BesluitDocumentType>;
 
-      <http://mu.semte.ch/vocabularies/core/uuid> "{NBDT_UUID}";
-      <http://lblod.data.gift/vocabularies/besluit/decidableBy> <http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/{BCC_UUID}>;
-      <http://www.w3.org/2004/02/skos/core#prefLabel> "{FORM_NAME}" .
+      mu:uuid "{NBDT_UUID}";
+      skos:prefLabel "{FORM_NAME}";
+      besluit:notificationRule <http://data.lblod.info/id/notification-rule/{NOTIFICATION_RULE_UUID}> .
+    <http://data.lblod.info/id/notification-rule/{NOTIFICATION_RULE_UUID}>
+      a rule:NotificationRule ;
+      mu:uuid "{NOTIFICATION_RULE_UUID}" ;
+      besluit:decidableBy <{BESTUURSEENHEID_CLASSIFICATIE_CODE_URI>;
+      besluit:obligationToReport "true"^^xsd:boolean .
   }
 }
 ```
